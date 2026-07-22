@@ -173,7 +173,9 @@ use crate::{
 /// ### `children`
 ///
 /// If you add children to the component node, the macro will pass them to the
-/// `children` field of the type as a [`Lazy`].
+/// `children` field of the type as a reference to a [`Lazy`], or as an owned
+/// [`Lazy`] if the component node is marked with `move`. See
+/// [`#[renderable]`](crate::renderable) for details.
 ///
 /// ```
 /// use hypertext::prelude::*;
