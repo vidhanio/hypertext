@@ -10,7 +10,7 @@ use crate::{
         sync::Arc,
         vec::Vec,
     },
-    context::{AttributeValue, Context, Node, NodeKind},
+    context::{AttributeValue, Context, Node, NodeKind, ValueContext},
 };
 
 impl<T: AsRef<str>, C: Context> Renderable<C> for Raw<T, C> {
@@ -156,7 +156,7 @@ where
     }
 }
 
-impl<C: Context> Renderable<C> for bool {
+impl<C: ValueContext> Renderable<C> for bool {
     #[inline]
     fn render_to(&self, buffer: &mut Buffer<C>) {
         // XSS SAFETY: "true" and "false" are safe strings
@@ -175,7 +175,7 @@ impl<C: Context> Renderable<C> for bool {
 macro_rules! render_numbers {
     ($formatter:ty; $($number:ty)*) => {
         $(
-            impl<C: Context> Renderable<C> for $number {
+            impl<C: ValueContext> Renderable<C> for $number {
                 #[inline]
                 fn render_to(&self, buffer: &mut Buffer<C>) {
                     // XSS SAFETY: formatted numbers cannot contain HTML syntax.
