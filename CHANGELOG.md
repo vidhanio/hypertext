@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `(...)` in attribute position to spread a list of attributes into an element, with
+  `NamedAttribute`, `AttributesBuffer`, and the `Attributes` context for attributes whose names are
+  only known at runtime.
+
 ## [0.12.1](https://github.com/vidhanio/hypertext/compare/hypertext-v0.12.0...hypertext-v0.12.1) - 2025-08-09
 
 ### Other
